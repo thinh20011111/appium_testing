@@ -1,12 +1,17 @@
+from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
 
 class CalculatorPage(BasePage):
 
-    def click_number(self, number):
-        self.click("accessibility id", str(number))
+    # Locators
+    digit = lambda self, n: (AppiumBy.ACCESSIBILITY_ID, str(n))
+    plus = (AppiumBy.ACCESSIBILITY_ID, "plus")
+    equals = (AppiumBy.ACCESSIBILITY_ID, "equals")
+    result = (AppiumBy.ID, "com.android.calculator2:id/formula")
 
-    def click_plus(self):
-        self.click("accessibility id", "plus")
-
-    def click_equals(self):
-        self.click("accessibility id", "equals")
+    def add(self, a, b):
+        self.click(self.digit(a))
+        self.click(self.plus)
+        self.click(self.digit(b))
+        self.click(self.equals)
+        return self.get_text(self.result)

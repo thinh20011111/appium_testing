@@ -1,10 +1,10 @@
 from appium import webdriver
-from config.capabilities import capabilities
+from config.capabilities import get_options
 
 def create_driver():
+    options = get_options()
     driver = webdriver.Remote(
-        command_executor="http://127.0.0.1:4723/wd/hub",
-        desired_capabilities=capabilities
+        command_executor="http://127.0.0.1:4723/",
+        options=options
     )
-    driver.implicitly_wait(10)
     return driver
